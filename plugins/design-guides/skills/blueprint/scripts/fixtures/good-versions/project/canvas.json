@@ -1,0 +1,251 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-22T09:00:00Z"
+  },
+  "title": "Password reset",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [
+    {
+      "id": "v2",
+      "name": "v2 (2026-11-24)"
+    },
+    {
+      "id": "v1",
+      "name": "Archive v1 (2026-11-23, superseded)"
+    }
+  ],
+  "boards": {
+    "v2-Cover.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 820,
+      "title": "Password reset",
+      "page": "v2",
+      "expand": "fill"
+    },
+    "v2-ScenarioHappy.dc.html": {
+      "x": 1360,
+      "y": 0,
+      "w": 960,
+      "h": 560,
+      "title": "Happy path: reset and sign in",
+      "page": "v2",
+      "is_interactive": true
+    },
+    "v2-ScenarioError.dc.html": {
+      "x": 2400,
+      "y": 0,
+      "w": 960,
+      "h": 380,
+      "title": "Error case: expired link",
+      "page": "v2",
+      "is_interactive": true
+    },
+    "v2-StateMatrix.dc.html": {
+      "x": 3440,
+      "y": 0,
+      "w": 960,
+      "h": 460,
+      "title": "State matrix",
+      "page": "v2"
+    },
+    "v2-FlowReset.dc.html": {
+      "x": 0,
+      "y": 900,
+      "w": 1240,
+      "h": 690,
+      "title": "Reset flow",
+      "page": "v2"
+    },
+    "v2-StateToken.dc.html": {
+      "x": 1320,
+      "y": 900,
+      "w": 560,
+      "h": 420,
+      "title": "Reset token states",
+      "page": "v2"
+    },
+    "v2-ErSchema.dc.html": {
+      "x": 1960,
+      "y": 900,
+      "w": 800,
+      "h": 400,
+      "title": "Data model",
+      "page": "v2"
+    },
+    "v2-SequenceMain.dc.html": {
+      "x": 2840,
+      "y": 900,
+      "w": 1100,
+      "h": 600,
+      "title": "Request sequence",
+      "page": "v2"
+    },
+    "v2-Endpoints.dc.html": {
+      "x": 4020,
+      "y": 900,
+      "w": 1280,
+      "h": 520,
+      "title": "Endpoints",
+      "page": "v2",
+      "expand": "fill"
+    },
+    "v2-DesignDirection.dc.html": {
+      "x": 0,
+      "y": 1880,
+      "w": 1280,
+      "h": 620,
+      "title": "Visual direction",
+      "page": "v2",
+      "expand": "fill"
+    },
+    "v2-DesignTokens.dc.html": {
+      "x": 1360,
+      "y": 1880,
+      "w": 1280,
+      "h": 760,
+      "title": "Colour tokens",
+      "page": "v2",
+      "expand": "fill"
+    },
+    "v2-DesignType.dc.html": {
+      "x": 2720,
+      "y": 1880,
+      "w": 1280,
+      "h": 520,
+      "title": "Type and spacing",
+      "page": "v2",
+      "expand": "fill"
+    },
+    "v2-Decisions.dc.html": {
+      "x": 0,
+      "y": 2720,
+      "w": 1280,
+      "h": 640,
+      "title": "Decisions",
+      "page": "v2",
+      "expand": "fill"
+    },
+    "v2-Plan.dc.html": {
+      "x": 1360,
+      "y": 2720,
+      "w": 1280,
+      "h": 700,
+      "title": "Plan",
+      "page": "v2",
+      "expand": "fill"
+    },
+    "v2-Questions.dc.html": {
+      "x": 2720,
+      "y": 2720,
+      "w": 1280,
+      "h": 520,
+      "title": "Open questions",
+      "page": "v2",
+      "expand": "fill"
+    },
+    "v2-History.dc.html": {
+      "x": 4080,
+      "y": 2720,
+      "w": 1280,
+      "h": 520,
+      "title": "History",
+      "page": "v2",
+      "expand": "fill"
+    },
+    "V1Plan.dc.html": {
+      "x": 1360,
+      "y": 2600,
+      "w": 1280,
+      "h": 700,
+      "title": "Plan",
+      "page": "v1",
+      "expand": "fill"
+    },
+    "v2-ScreenRequest.dc.html": {
+      "x": 0,
+      "y": 3540,
+      "w": 390,
+      "h": 560,
+      "title": "Screen: Forgot password",
+      "page": "v2",
+      "is_interactive": true
+    },
+    "v2-ScreenSent.dc.html": {
+      "x": 470,
+      "y": 3540,
+      "w": 390,
+      "h": 560,
+      "title": "Screen: Check your email",
+      "page": "v2",
+      "is_interactive": true
+    },
+    "v2-ScreenNewPassword.dc.html": {
+      "x": 940,
+      "y": 3540,
+      "w": 390,
+      "h": 560,
+      "title": "Screen: Choose a new password",
+      "page": "v2",
+      "is_interactive": true
+    },
+    "v2-ScreenHome.dc.html": {
+      "x": 1410,
+      "y": 3540,
+      "w": 390,
+      "h": 560,
+      "title": "Screen: Welcome back",
+      "page": "v2",
+      "is_interactive": true
+    },
+    "v2-ScreenExpired.dc.html": {
+      "x": 1880,
+      "y": 3540,
+      "w": 390,
+      "h": 560,
+      "title": "Screen: This link has expired",
+      "page": "v2",
+      "is_interactive": true
+    },
+    "v2-EdgeCases.dc.html": {
+      "x": 5380,
+      "y": 900,
+      "w": 1240,
+      "h": 760,
+      "title": "Edge cases: evidence and fix",
+      "page": "v2"
+    }
+  },
+  "order": [
+    "v2-Cover.dc.html",
+    "v2-ScenarioHappy.dc.html",
+    "v2-ScenarioError.dc.html",
+    "v2-StateMatrix.dc.html",
+    "v2-FlowReset.dc.html",
+    "v2-EdgeCases.dc.html",
+    "v2-StateToken.dc.html",
+    "v2-ErSchema.dc.html",
+    "v2-SequenceMain.dc.html",
+    "v2-Endpoints.dc.html",
+    "v2-DesignDirection.dc.html",
+    "v2-DesignTokens.dc.html",
+    "v2-DesignType.dc.html",
+    "v2-Decisions.dc.html",
+    "v2-Plan.dc.html",
+    "v2-Questions.dc.html",
+    "v2-History.dc.html",
+    "V1Plan.dc.html",
+    "v2-ScreenRequest.dc.html",
+    "v2-ScreenSent.dc.html",
+    "v2-ScreenNewPassword.dc.html",
+    "v2-ScreenHome.dc.html",
+    "v2-ScreenExpired.dc.html"
+  ],
+  "notes": {},
+  "designSystems": []
+}

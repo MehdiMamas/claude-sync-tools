@@ -1,0 +1,93 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-22T09:00:00Z"
+  },
+  "title": "Static host research",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [
+    {
+      "id": "v1",
+      "name": "v1 · As-is · 2026-11-23"
+    }
+  ],
+  "boards": {
+    "v1-Cover.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 600,
+      "title": "Cover",
+      "page": "v1",
+      "expand": "fill"
+    },
+    "v1-Findings.dc.html": {
+      "x": 0,
+      "y": 680,
+      "w": 1280,
+      "h": 600,
+      "title": "Findings",
+      "page": "v1",
+      "expand": "fill"
+    },
+    "v1-Options.dc.html": {
+      "x": 1360,
+      "y": 680,
+      "w": 1280,
+      "h": 600,
+      "title": "Options",
+      "page": "v1",
+      "expand": "fill"
+    },
+    "v1-Decision.dc.html": {
+      "x": 2720,
+      "y": 680,
+      "w": 1280,
+      "h": 600,
+      "title": "Decision",
+      "page": "v1",
+      "expand": "fill"
+    },
+    "v1-Plan.dc.html": {
+      "x": 0,
+      "y": 1360,
+      "w": 1280,
+      "h": 600,
+      "title": "Plan",
+      "page": "v1",
+      "expand": "fill"
+    },
+    "v1-Sources.dc.html": {
+      "x": 1360,
+      "y": 1360,
+      "w": 1280,
+      "h": 600,
+      "title": "Sources",
+      "page": "v1",
+      "expand": "fill"
+    },
+    "v1-History.dc.html": {
+      "x": 2720,
+      "y": 1360,
+      "w": 1280,
+      "h": 600,
+      "title": "History",
+      "page": "v1",
+      "expand": "fill"
+    }
+  },
+  "order": [
+    "v1-Cover.dc.html",
+    "v1-Findings.dc.html",
+    "v1-Options.dc.html",
+    "v1-Decision.dc.html",
+    "v1-Plan.dc.html",
+    "v1-Sources.dc.html",
+    "v1-History.dc.html"
+  ],
+  "notes": {},
+  "designSystems": []
+}

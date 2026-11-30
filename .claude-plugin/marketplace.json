@@ -8,6 +8,7 @@
     { "name": "tab-title", "source": "./plugins/tab-title", "description": "Terminal tab title shows '<project> · <topic>' for each interactive session, on Windows Terminal and macOS Terminal/iTerm." },
     { "name": "tidy", "source": "./plugins/tidy", "description": "Once a day trims build caches (Xcode, Gradle, npm, Docker build cache) and Claude temp files to fixed caps, and warns when the disk has under 20 GB free." },
     { "name": "challenge", "source": "./plugins/challenge", "description": "Before a platform, tool or architecture is picked, makes Claude research current alternatives and put a lettered decision with sources to the user." },
+    { "name": "design-guides", "source": "./plugins/design-guides", "description": "On-demand design and architecture guides: web design review, web performance, ship compliance, blueprint canvas skill with its gate, software architecture." },
     { "name": "setup-scout", "source": "./plugins/setup-scout", "description": "Researches new Claude Code skills, plugins and MCPs, installs only vetted low-cost ones and writes a report." }
   ]
 }
