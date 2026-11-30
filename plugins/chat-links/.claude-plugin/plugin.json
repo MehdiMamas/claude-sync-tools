@@ -1,0 +1,7 @@
+{
+  "name": "chat-links",
+  "description": "chat_link({quote}) returns a clickable link that opens this chat's transcript, rendered as a local HTML page, at the message that holds the quote. Claude uses it to link every 'waiting on you' item to its details.",
+  "author": {
+    "name": "MehdiMamas"
+  }
+}

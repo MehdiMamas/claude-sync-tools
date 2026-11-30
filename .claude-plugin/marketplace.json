@@ -1,0 +1,13 @@
+{
+  "name": "claude-sync-tools",
+  "owner": { "name": "MehdiMamas" },
+  "plugins": [
+    { "name": "uicheck", "source": "./plugins/uicheck", "description": "uicheck <url> opens a page at 390 px and desktop in Chromium and reports console errors, failed requests, overflow or clipped text, dead clicks and dead links, with screenshots." },
+    { "name": "nest", "source": "./plugins/nest", "description": "nest <name> <brief-file> opens a visible child Claude session in a new terminal tab that reports back to its parent with SendMessage; children can nest (depth 3, 4 live children per parent)." },
+    { "name": "chat-links", "source": "./plugins/chat-links", "description": "chat_link({quote}) gives a clickable link that opens this chat at the message holding a 'waiting on you' item's details." },
+    { "name": "tab-title", "source": "./plugins/tab-title", "description": "Terminal tab title shows '<project> · <topic>' for each interactive session, on Windows Terminal and macOS Terminal/iTerm." },
+    { "name": "tidy", "source": "./plugins/tidy", "description": "Once a day trims build caches (Xcode, Gradle, npm, Docker build cache) and Claude temp files to fixed caps, and warns when the disk has under 20 GB free." },
+    { "name": "challenge", "source": "./plugins/challenge", "description": "Before a platform, tool or architecture is picked, makes Claude research current alternatives and put a lettered decision with sources to the user." },
+    { "name": "setup-scout", "source": "./plugins/setup-scout", "description": "Researches new Claude Code skills, plugins and MCPs, installs only vetted low-cost ones and writes a report." }
+  ]
+}

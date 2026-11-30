@@ -1,0 +1,7 @@
+{
+  "name": "tab-title",
+  "description": "Sets each interactive session's terminal tab title to '<project> · <topic>' (project = repo or folder name, topic = what the latest prompt is about) on Windows Terminal and macOS Terminal/iTerm.",
+  "author": {
+    "name": "MehdiMamas"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "setup-scout",
+  "description": "Every two days, reviews your Claude Code setup and recently changed repos: researches what is new and good (official marketplace, GitHub, Reddit, Hacker News), installs only vetted low-cost improvements, archives what is redundant and writes a report.",
+  "author": {
+    "name": "MehdiMamas"
+  }
+}

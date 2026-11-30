@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "devDependencies": {
+    "fast-check": "4.11.0"
+  }
+}

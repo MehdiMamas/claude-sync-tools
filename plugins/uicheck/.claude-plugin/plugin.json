@@ -1,0 +1,7 @@
+{
+  "name": "uicheck",
+  "description": "uicheck <url> opens a page at 390 px and desktop in Chromium and reports console errors, failed requests, overflow or clipped text, dead clicks and dead links, with screenshots.",
+  "author": {
+    "name": "MehdiMamas"
+  }
+}

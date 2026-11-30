@@ -1,0 +1,7 @@
+{
+  "name": "tidy",
+  "description": "Once a day trims build caches (Xcode, Gradle, npm, Docker build cache) and Claude's own temp files to fixed caps, and warns in the session when the disk has under 20 GB free.",
+  "author": {
+    "name": "MehdiMamas"
+  }
+}

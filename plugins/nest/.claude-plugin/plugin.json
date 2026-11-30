@@ -1,0 +1,7 @@
+{
+  "name": "nest",
+  "description": "nest <name> <brief-file> opens a visible child Claude session in a new terminal tab that reports back to its parent with SendMessage; children can nest (depth 3, 4 live children per parent).",
+  "author": {
+    "name": "MehdiMamas"
+  }
+}
