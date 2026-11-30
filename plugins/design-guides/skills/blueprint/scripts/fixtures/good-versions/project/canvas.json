@@ -219,6 +219,15 @@
       "h": 760,
       "title": "Edge cases: evidence and fix",
       "page": "v2"
+    },
+    "v2-Domain.dc.html": {
+      "x": 0,
+      "y": 4180,
+      "w": 1280,
+      "h": 520,
+      "title": "Domain",
+      "page": "v2",
+      "expand": "fill"
     }
   },
   "order": [
@@ -236,6 +245,7 @@
     "v2-DesignTokens.dc.html",
     "v2-DesignType.dc.html",
     "v2-Decisions.dc.html",
+    "v2-Domain.dc.html",
     "v2-Plan.dc.html",
     "v2-Questions.dc.html",
     "v2-History.dc.html",
