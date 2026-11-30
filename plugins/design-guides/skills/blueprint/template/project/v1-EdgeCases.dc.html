@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edge cases: evidence and fix</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+:root{--bg:[FILL];--surface:[FILL];--ink:[FILL];--muted:[FILL];--line:[FILL];--accent:[FILL];--on-accent:[FILL];--error:[FILL];--error-bg:[FILL];--ok:[FILL];--ok-bg:[FILL];--warn:[FILL];--dg-bg:[FILL];--dg-lane:[FILL];--dg-node:[FILL];--dg-line:[FILL];--dg-ink:[FILL];--dg-muted:[FILL];--font-body:[FILL];--font-display:[FILL];--font-mono:[FILL];}
+body{margin:0}
+</style>
+</helmet>
+<div data-page="v1" data-section="flows" data-created="2026-11-23" data-updated="2026-11-23" data-status="current" style="position:relative;width:1240px;height:760px;overflow:hidden;background:var(--dg-bg);color:var(--dg-ink);font-family:var(--font-body);padding:32px 24px;box-sizing:border-box">
+<h1 style="margin:0 0 8px;font:700 22px/1.2 var(--font-body)">Edge cases: evidence and fix</h1>
+<p style="margin:0 0 16px;font-size:12px;color:var(--dg-muted)">One row per edge case: what happens, the evidence that shows it (real log lines, counts, file:line, or "not captured yet"), and the fix or current behaviour. Status: current. Created 2026-11-23. Updated 2026-11-23.</p>
+<table style="width:100%;border-collapse:collapse;background:var(--dg-lane);border-radius:6px"><thead><tr><th style="text-align:left;padding:8px 12px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--dg-muted);font-weight:600">#</th><th style="text-align:left;padding:8px 12px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--dg-muted);font-weight:600">What happens</th><th style="text-align:left;padding:8px 12px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--dg-muted);font-weight:600">Evidence</th><th style="text-align:left;padding:8px 12px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--dg-muted);font-weight:600">Fix or current behaviour</th></tr></thead><tbody><tr data-case="1"><td style="padding:10px 12px;border-top:1px solid var(--dg-node);vertical-align:top;font-size:12px;line-height:1.4;color:var(--dg-muted);width:28px">1</td><td style="padding:10px 12px;border-top:1px solid var(--dg-node);vertical-align:top;font-size:12px;line-height:1.4"><b style="display:inline-block;font-size:9px;text-transform:uppercase;letter-spacing:.06em;color:var(--error);border:1px solid color-mix(in srgb,var(--error) 40%,transparent);border-radius:3px;padding:1px 5px;margin-bottom:4px">[FILL] area · severity</b><br><b>[FILL] Edge case</b><br><span style="color:var(--dg-muted)">[FILL] What the user sees and when.</span></td><td data-evidence style="padding:10px 12px;border-top:1px solid var(--dg-node);vertical-align:top;font-size:12px;line-height:1.4;font-family:var(--font-mono);font-size:11px;color:var(--dg-muted)">[FILL] real log line, count or file:line; or &quot;not captured yet&quot;</td><td style="padding:10px 12px;border-top:1px solid var(--dg-node);vertical-align:top;font-size:12px;line-height:1.4;color:var(--dg-muted)">[FILL] The fix, or why it stays.</td></tr></tbody></table>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1240,"height":760}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

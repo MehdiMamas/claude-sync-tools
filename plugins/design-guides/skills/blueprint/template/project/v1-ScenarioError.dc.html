@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>[FILL] Error case</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+:root{--bg:[FILL];--surface:[FILL];--ink:[FILL];--muted:[FILL];--line:[FILL];--accent:[FILL];--on-accent:[FILL];--error:[FILL];--error-bg:[FILL];--ok:[FILL];--ok-bg:[FILL];--warn:[FILL];--dg-bg:[FILL];--dg-lane:[FILL];--dg-node:[FILL];--dg-line:[FILL];--dg-ink:[FILL];--dg-muted:[FILL];--font-body:[FILL];--font-display:[FILL];--font-mono:[FILL];}
+body{margin:0}
+a{color:var(--accent)}a:hover{color:var(--accent)}
+</style>
+</helmet>
+<div data-page="v1" data-section="play" data-created="2026-11-23" data-updated="2026-11-23" data-status="current" data-scenario="ScenarioError" data-kind="error" data-story="As a [FILL] role, I want [FILL] goal when it goes wrong, so that [FILL] reason." style="position:relative;width:960px;height:360px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font-body)">
+<h1 style="position:absolute;left:40px;top:28px;margin:0;font:600 28px/1.2 var(--font-display);color:var(--ink)">[FILL] Error case</h1><p style="position:absolute;left:40px;top:72px;margin:0;font-size:14px;color:var(--muted)">Status: current. Created 2026-11-23. Updated 2026-11-23.</p>
+<p style="position:absolute;left:40px;top:100px;width:880px;margin:0;font-size:15px;color:var(--ink)">As a [FILL] role, I want [FILL] goal when it goes wrong, so that [FILL] reason. Click a step to open its screen. <a href="v1-FlowMain.dc.html">See the flow that leads here</a>.</p>
+<ol style="position:absolute;left:40px;top:150px;width:880px;margin:0;padding-left:24px;font-size:15px;line-height:1.4">
+<li style="margin:0 0 10px"><a href="v1-ScreenForm.dc.html" data-flow="v1-FlowMain:step3">[FILL] what the user sees</a><br><span style="color:var(--muted);font-size:14px">System: [FILL] what the system does.</span></li>
+<li style="margin:0 0 10px"><a href="v1-ScreenProblem.dc.html" data-flow="v1-FlowMain:problem">[FILL] what the user sees in the error case</a><br><span style="color:var(--muted);font-size:14px">System: [FILL] what the system does.</span></li>
+<li style="margin:0 0 10px"><a href="v1-ScreenProblem.dc.html" data-flow="v1-StateMain:failed">[FILL] what the user sees</a><br><span style="color:var(--muted);font-size:14px">System: [FILL] what changes in the data.</span></li>
+</ol>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":960,"height":360}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

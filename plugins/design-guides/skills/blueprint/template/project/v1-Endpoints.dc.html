@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Endpoints</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+:root{--bg:[FILL];--surface:[FILL];--ink:[FILL];--muted:[FILL];--line:[FILL];--accent:[FILL];--on-accent:[FILL];--error:[FILL];--error-bg:[FILL];--ok:[FILL];--ok-bg:[FILL];--warn:[FILL];--dg-bg:[FILL];--dg-lane:[FILL];--dg-node:[FILL];--dg-line:[FILL];--dg-ink:[FILL];--dg-muted:[FILL];--font-body:[FILL];--font-display:[FILL];--font-mono:[FILL];}
+body{margin:0}
+a{color:var(--accent)}a:hover{color:var(--accent)}
+</style>
+</helmet>
+<div data-page="v1" data-section="architecture" data-created="2026-11-23" data-updated="2026-11-23" data-status="current" style="min-height:520px;box-sizing:border-box;padding:48px 32px;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55">
+<div style="max-width:960px;margin:0 auto">
+<h1 style="margin:0 0 8px;font:600 36px/1.2 var(--font-display)">Endpoints</h1>
+<p style="margin:0 0 32px;color:var(--muted);font-size:14px">Status: current. Created 2026-11-23. Updated 2026-11-23.</p><svg role="img" aria-label="Client calls the API, the API reads the database" width="420" height="72" viewBox="0 0 420 72" style="display:block;margin:0 0 20px"><rect x="0" y="16" width="121" height="40" rx="6" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><text x="60.5" y="41.0" text-anchor="middle" font-size="14" fill="var(--ink)">Client</text><path d="M125 36 H145" stroke="var(--muted)" stroke-width="2"/><rect x="149" y="16" width="121" height="40" rx="6" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><text x="209.5" y="41.0" text-anchor="middle" font-size="14" fill="var(--ink)">API</text><path d="M275 36 H295" stroke="var(--muted)" stroke-width="2"/><rect x="299" y="16" width="121" height="40" rx="6" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><text x="359.5" y="41.0" text-anchor="middle" font-size="14" fill="var(--ink)">Data</text></svg>
+<p style="margin:0 0 12px">[FILL] Introduce the endpoint table.</p><div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;font-size:15px"><thead><tr><th style="text-align:left;padding:8px 12px;border-bottom:2px solid var(--line);font-weight:600">Endpoint</th><th style="text-align:left;padding:8px 12px;border-bottom:2px solid var(--line);font-weight:600">Input</th><th style="text-align:left;padding:8px 12px;border-bottom:2px solid var(--line);font-weight:600">Output</th><th style="text-align:left;padding:8px 12px;border-bottom:2px solid var(--line);font-weight:600">Auth</th><th style="text-align:left;padding:8px 12px;border-bottom:2px solid var(--line);font-weight:600">Called when</th></tr></thead><tbody><tr data-endpoint="GET /api/example" data-called-when="[FILL] the user action or timer that calls it"><td style="padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top">GET /api/example</td><td style="padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top">[FILL] input</td><td style="padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top">[FILL] output</td><td style="padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top">[FILL] auth</td><td style="padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top">[FILL] the user action or timer that calls it</td></tr><tr data-endpoint="POST /api/example" data-called-when="[FILL] the user action or timer that calls it"><td style="padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top">POST /api/example</td><td style="padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top">[FILL] input</td><td style="padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top">[FILL] output</td><td style="padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top">[FILL] auth</td><td style="padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top">[FILL] the user action or timer that calls it</td></tr></tbody></table></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":520}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

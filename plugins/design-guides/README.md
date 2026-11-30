@@ -1,0 +1,17 @@
+# design-guides
+
+On-demand design and architecture guides, loaded only when asked.
+
+- `web-design-review`: reviews UI code against Vercel's Web Interface Guidelines (accessibility, focus, forms, motion, layout). It fetches the current guidelines live at run time; nothing is copied into this mod.
+- `web-performance`: web performance practices for apps, pages and backends (#1151). It fetches Addy Osmani's `performance` and `core-web-vitals` skills (and Vercel's `react-best-practices` for React) live at run time, then adds a checklist for what they miss (skeletons, optimistic UI, streaming AI, N+1, indexes, pooling, background jobs) and a list of cost-adding items to use only on measured need (Redis, extra CDN, load balancing, OpenTelemetry, paid RUM).
+- `ship-compliance`: legal, privacy and accessibility checks before an app, page, service or email ships (#1154): what Claude fixes in code, what applies only when relevant, and the legal pages (privacy policy, terms, refund, cookies) it writes as public pages, with a lawyer review advised. Not legal advice. It fetches the addyosmani accessibility skill and the A11Y Project checklist live.
+- `blueprint`: makes every plan, design, research or product artifact complete, as a Design-type canvas of dated pages with screens (#1983). It covers a playable flow with every edge case, flow, state, ER and sequence diagrams, endpoints and when each is called, a design spec giving the reason for every colour, decisions with their rejected options, the plan, and the history (As-is first, To-be after review). `template/project/` is the starting canvas. The host is claude.ai; members who use Artifact Studio follow the `studio-blueprint` skill of the artifact-studio plugin instead. `scripts/blueprint-check.mjs` is the structural gate Claude runs before showing one; it is not a hook, and it refuses anything that is not a canvas.
+- `software-architecture`: a guide for quality-focused software architecture (Clean Architecture and Domain Driven Design principles), for designing or reviewing a feature or module.
+
+## Credits
+
+- `software-architecture` is copied from [sickn33/antigravity-awesome-skills](https://github.com/sickn33/antigravity-awesome-skills) at commit `e9809578fd426a284af017c5db99f8eb6628e6ca`, licensed CC BY 4.0 (see `LICENSE-software-architecture.md`). Body unchanged; the frontmatter was changed (`risk`, `source` and `date_added` removed, `description` shortened).
+- Vercel's Web Interface Guidelines are fetched from [vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines) when `web-design-review` runs.
+- `web-performance` fetches [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) (MIT) and [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) at run time; nothing is copied.
+- `ship-compliance` fetches [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) `accessibility` (MIT) and the [A11Y Project checklist](https://github.com/a11yproject/a11yproject.com) (Apache-2.0) at run time; nothing is copied.
+- `blueprint` fetches [product-on-purpose/pm-skills](https://github.com/product-on-purpose/pm-skills) (Apache-2.0) story, edge-case, ADR and design-rationale templates at a pinned commit, uses the installed `frontend-design` skill from [anthropics/skills](https://github.com/anthropics/skills), and runs [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0) `detect` as advice; nothing is copied.
