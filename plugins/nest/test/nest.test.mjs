@@ -224,7 +224,13 @@ test('real runner: uses the launcher home, close stops it fast (no 30 s wait)', 
     closeChild({ NEST_HOME: a.home }, 'dad', 'kid');
     await Promise.race([exited, new Promise((_, rej) => setTimeout(() => rej(new Error('runner still alive')), 8000))]);
     assert.ok(Date.now() - t0 < 8000);
-    assert.equal(isAlive(pids.claude), false);
+    // Poll briefly; a killed orphan can stay a zombie (state Z) when the container's init does not reap it, which still counts as stopped.
+    const gone = () => {
+      if (!isAlive(pids.claude)) return true;
+      try { return /^\d+ \(.*\) Z/.test(fs.readFileSync(`/proc/${pids.claude}/stat`, 'utf8')); } catch { return false; }
+    };
+    for (let i = 0; i < 20 && !gone(); i++) await new Promise((res) => setTimeout(res, 100));
+    assert.equal(gone(), true);
   } finally {
     for (const pid of [pids.claude, r.pid]) if (pid && isAlive(pid)) try { process.kill(pid); } catch {}
   }
