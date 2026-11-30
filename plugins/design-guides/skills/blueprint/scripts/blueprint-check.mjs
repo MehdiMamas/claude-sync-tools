@@ -25,11 +25,11 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 export const PROFILES = { // section ids per profile
-  product: ['cover', 'play', 'flows', 'architecture', 'screens', 'design', 'decisions', 'plan', 'deploy', 'questions', 'history'],
-  change: ['cover', 'play', 'flows', 'architecture', 'design', 'decisions', 'plan', 'questions', 'history'],
+  product: ['cover', 'play', 'flows', 'architecture', 'domain', 'screens', 'design', 'decisions', 'plan', 'deploy', 'questions', 'history'],
+  change: ['cover', 'play', 'flows', 'architecture', 'domain', 'design', 'decisions', 'plan', 'questions', 'history'],
   research: ['cover', 'findings', 'options', 'decision', 'plan', 'sources', 'history'],
 };
-const NA_ALLOWED = ['architecture', 'screens', 'design', 'deploy'];
+const NA_ALLOWED = ['architecture', 'domain', 'screens', 'design', 'deploy'];
 const STATUSES = ['current', 'in-progress', 'superseded', 'na'];
 const DIAGRAMS = ['flow', 'state', 'sequence', 'er', 'c4', 'usecase', 'class', 'component', 'deployment'];
 const NOT_DESIGN = 'not a Design-type canvas: create it from the Artifact Design type (a canvas of pages and screens), never a single HTML page';
@@ -290,6 +290,7 @@ export function check(rootDir, opts = {}) {
     if (b.tags.some((t) => 'data-change' in t.attrs)) s.add('history');
     if (b.tags.some((t) => 'data-source' in t.attrs)) s.add('sources');
     const hd = heading(b);
+    if (/^domain\b|glossary|ontology/i.test(hd)) s.add('domain');
     if (/\bplan\b/i.test(hd)) s.add('plan');
     if (/question|risk/i.test(hd)) s.add('questions');
     if (/deploy|hosting|cost/i.test(hd)) s.add('deploy');

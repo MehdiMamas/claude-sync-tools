@@ -88,11 +88,31 @@ test('the template fails only on placeholders and passes once they are replaced'
     t.write(k, h);
   }
   t.edit('v1-DesignDirection.dc.html', 'data-palette-source="[FILL]"', 'data-palette-source="src/theme.css"').edit('v1-DesignDirection.dc.html', '<b>[FILL]</b>', '<b>src/theme.css</b>');
-  for (const rel of ['Cover', 'FlowMain', 'EdgeCases', 'ScenarioHappy', 'DesignTokens', 'Decisions', 'History']) t.editAll(`v1-${rel}.dc.html`, '[FILL]', 'Filled');
+  for (const rel of ['Cover', 'Domain', 'FlowMain', 'EdgeCases', 'ScenarioHappy', 'DesignTokens', 'Decisions', 'History']) t.editAll(`v1-${rel}.dc.html`, '[FILL]', 'Filled');
   for (const rel of ['StateMain', 'ScenarioError', 'ScreenStart', 'ScreenForm', 'ScreenDone', 'ScreenProblem', 'StateMatrix', 'ErSchema', 'SequenceMain', 'Endpoints', 'DesignDirection', 'DesignType', 'Plan', 'Questions']) t.editAll(`v1-${rel}.dc.html`, '[FILL]', 'Filled');
   t.write('canvas.json', t.read('canvas.json').split('[FILL]').join('Filled'));
   const t2 = fx(t.dir);
   clean(t2.run());
+});
+
+test('c1 the domain section is required, may be N/A with a reason, and is found by its heading', () => {
+  const f = fx();
+  assert.ok(f.read('v1-Domain.dc.html').includes('data-section="domain"'));
+  const noHint = fx().edit('v1-Domain.dc.html', ' data-section="domain"', '');
+  clean(noHint.run());
+  const gone = fx().edit('v1-Domain.dc.html', ' data-section="domain"', '').edit('v1-Domain.dc.html', '>Domain</h1>', '>Terms</h1>');
+  assert.ok(has(gone.run(), 'c1', /section "domain" has no frame/));
+  const na = fx().edit('v1-Domain.dc.html', 'data-status="current"', 'data-status="na" data-na="no new objects in this change"');
+  assert.ok(!has(na.run(), 'c1', /domain/));
+});
+
+test('c1 the domain section is required, may be N/A with a reason, and is found by its heading', () => {
+  assert.ok(fx().read('v1-Domain.dc.html').includes('data-section="domain"'));
+  clean(fx().edit('v1-Domain.dc.html', ' data-section="domain"', '').run());
+  const gone = fx().edit('v1-Domain.dc.html', ' data-section="domain"', '').edit('v1-Domain.dc.html', '>Domain</h1>', '>Terms</h1>');
+  assert.ok(has(gone.run(), 'c1', /section "domain" has no frame/));
+  const na = fx().edit('v1-Domain.dc.html', 'data-status="current"', 'data-status="na" data-na="no new objects in this change"');
+  assert.ok(!has(na.run(), 'c1', /domain/));
 });
 
 test('c0 not a Design-type canvas', () => {
@@ -327,7 +347,7 @@ test('c12 versions, superseded boards and pages', () => {
   clean(supersede(fx()).canvas((c) => { c.pages[0].name = 'Archive v1 (2026-11-23)'; }).run());
   // the newest version must not be superseded
   const all = supersede(fx());
-  for (const k of ['Cover', 'Plan', 'Questions', 'History', 'Decisions', 'DesignType', 'DesignTokens', 'DesignDirection', 'ErSchema', 'SequenceMain', 'Endpoints', 'ScenarioHappy', 'ScenarioError', 'ScreenRequest', 'ScreenSent', 'ScreenNewPassword', 'ScreenHome', 'ScreenExpired', 'StateMatrix', 'FlowReset', 'EdgeCases', 'StateToken']) {
+  for (const k of ['Cover', 'Plan', 'Domain', 'Questions', 'History', 'Decisions', 'DesignType', 'DesignTokens', 'DesignDirection', 'ErSchema', 'SequenceMain', 'Endpoints', 'ScenarioHappy', 'ScenarioError', 'ScreenRequest', 'ScreenSent', 'ScreenNewPassword', 'ScreenHome', 'ScreenExpired', 'StateMatrix', 'FlowReset', 'EdgeCases', 'StateToken']) {
     all.edit(`v2-${k}.dc.html`, 'data-status="current"', 'data-status="superseded" data-superseded-by="v3"').edit(`v2-${k}.dc.html`, '<h1', `<p>Superseded <a href="v2-${k}.dc.html">x</a></p><h1`);
   }
   assert.ok(has(all.run(), 'c12', /newest version "v2" must not be superseded/));
