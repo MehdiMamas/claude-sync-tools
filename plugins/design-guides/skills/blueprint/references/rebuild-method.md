@@ -28,6 +28,7 @@ A mechanical list, made by listing, never by summarising, of every:
 route · data collection, table or rule · screen · control (button, handler, shortcut) · timed job · setting (names only, never values of secrets) · permission · signing or store setting · script · CI job · user-facing text (message, error).
 
 - Each line maps to at least one requirement, or is a named drop with its reason. Pass mark: 100 %.
+- A "seen on screen" pass adds what no listing finds: the extractor walks every screen of the running old system (each state, each error, keyboard only once) and writes one line of kind `seen` per behaviour that has no file, route or setting of its own (a bar that appears, a browser alert, an error screen, focus kept inside a dialog, one toast at a time). In the replay that tested this method, 5 of 11 never-written items were of this kind.
 - A second count comes from the running app (routes hit, screens reached, controls found) and from a second extractor; lines only one count has are settled before the build starts.
 - Every drop is listed for the user before the switch. Behaviour nobody can explain is kept by default and put to the user once.
 

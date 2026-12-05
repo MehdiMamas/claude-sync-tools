@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 export const FIXED = ['signing', 'permissions', 'config', 'security', 'spend', 'seeds', 'scripts-ci', 'release', 'logging', 'migration'];
-export const KINDS = ['route', 'data', 'screen', 'control', 'job', 'setting', 'permission', 'signing', 'script', 'ci', 'text'];
+export const KINDS = ['route', 'data', 'screen', 'control', 'job', 'setting', 'permission', 'signing', 'script', 'ci', 'text', 'seen'];
 const text = (v) => typeof v === 'string' && v.trim() !== '';
 
 export function trace(t) {
