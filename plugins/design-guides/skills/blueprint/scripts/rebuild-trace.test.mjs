@@ -30,6 +30,7 @@ test('an inventory line that maps to nothing fails', () => {
 test('an inventory line whose requirements is not a list is reported, not thrown', () => {
   assert.deepEqual(after((t) => { t.inventory[0].requirements = { length: 1 }; }), ['bad-shape I1']);
   assert.deepEqual(after((t) => { t.inventory[0].requirements = 'R1'; }), ['bad-shape I1']);
+  for (const v of [5, true]) assert.deepEqual(after((t) => { t.inventory[0].requirements = v; }), ['bad-shape I1']);
 });
 test('a fixed class that is absent fails, for every class', () => {
   for (const c of FIXED) assert.deepEqual(after((t) => { delete t.classes[c]; }), [`class-missing ${c}`]);
