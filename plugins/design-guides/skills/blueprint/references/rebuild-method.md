@@ -92,7 +92,7 @@ The method replaces the rebuild exam (claude-sync#224). Kept, in another form: c
 - **At most 3 fix rounds, then the advisor; fix by sweeping the thin area; pass a new set from a new writer.** Dropped: there is no question set to re-ask. A parity miss is fixed against its requirement and the held-back checks stand in for the new set. No round limit is set by this method.
 - **Keep every set and grade, rerun on each later version.** Replaced: the requirement checks are kept and rerun on every step.
 - **Taker gets the full canvas text; every "NOT IN CANVAS" is grep-checked.** Dropped with the taker.
-- **Canvas snapshot frozen with the commit.** Kept: the spec is pinned to one commit (section 1), which holds the canvas.
+- **Canvas snapshot frozen with the commit.** Kept: the spec is pinned to one commit (section 2), which holds the canvas.
 - **Question classes for past bugs, user-facing messages and edge cases.** No class of their own: a message is an inventory line of kind `text`; a past bug or an edge case is a `behaviour` requirement when the extractor finds it in the old system, and is otherwise not covered. Migration stays, as the fixed class `migration`.
 
 ## Trace file
