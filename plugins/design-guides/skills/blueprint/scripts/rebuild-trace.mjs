@@ -46,6 +46,7 @@ export function trace(t) {
     if (!text(i.id) || lines.has(i.id)) fail('bad-id', at, 'inventory id is missing or used twice');
     lines.add(i.id);
     if (!KINDS.includes(i.kind)) fail('bad-kind', at, `kind "${i.kind}" is not one of ${KINDS.join(', ')}`);
+    if (i.requirements != null && !Array.isArray(i.requirements)) { fail('bad-shape', at, '"requirements" must be a list'); continue; }
     const mapped = (i.requirements ?? []).length > 0;
     if (!mapped && !text(i.drop)) fail('unmapped', at, 'maps to no requirement and is not a named drop with a reason');
     for (const id of i.requirements ?? []) if (!ids.has(id)) fail('unmapped', at, `points at "${id}", which is not a requirement`);

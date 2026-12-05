@@ -28,7 +28,7 @@ A mechanical list, made by listing, never by summarising, of every:
 route · data collection, table or rule · screen · control (button, handler, shortcut) · timed job · setting (names only, never values of secrets) · permission · signing or store setting · script · CI job · user-facing text (message, error).
 
 - Each line maps to at least one requirement, or is a named drop with its reason. Pass mark: 100 %.
-- A "seen on screen" pass adds what no listing finds: the extractor walks every screen of the running old system (each state, each error, keyboard only once) and writes one line of kind `seen` per behaviour that has no file, route or setting of its own (a bar that appears, a browser alert, an error screen, focus kept inside a dialog, one toast at a time). In the replay that tested this method, 5 of 11 never-written items were of this kind.
+- A "seen on screen" pass adds what no listing finds: the extractor walks every screen of the running old system (each state, each error, keyboard only once) and writes one line of kind `seen` per behaviour that has no file, route or setting of its own (a bar that appears, a browser alert, an error screen, focus kept inside a dialog, one toast at a time).
 - A second count comes from the running app (routes hit, screens reached, controls found) and from a second extractor; lines only one count has are settled before the build starts.
 - Every drop is listed for the user before the switch. Behaviour nobody can explain is kept by default and put to the user once.
 
@@ -36,7 +36,7 @@ route · data collection, table or rule · screen · control (button, handler, s
 
 Numbered `R<n>`, each: given / when / then, its class, its spec frame, its owning build step, its check.
 
-- Traceability runs both ways: every requirement has a step and a check, every step has at least one requirement.
+- Traceability: every inventory line has a requirement or a named drop, every requirement has a step and a check, every step has at least one requirement. A requirement no inventory line points at is allowed (the monitor may add one).
 - Each check must fail on an empty build (run it once against the empty repo and record that). A check that passes on nothing proves nothing.
 - The monitor reads each check against its requirement: does it test the "then", or only that something rendered?
 - `scripts/rebuild-trace.mjs <trace.json>` fails when any of this is missing. Run it before the first build step and after every spec change. It proves the links exist, not that they are true: the empty-build run and the frame behind each requirement are checked by the monitor.
@@ -78,6 +78,15 @@ All of: trace script passes; parity 100 % including held-back checks (minus the 
 The trace script covers sections 2 to 5 only. The second count, the held-back checks, the fix-on-purpose list, the frozen scorecard, the held-out feature and the token budgets are checked by the monitor and written on the issue.
 
 A rebuild that is stopped part-way is counted from the requirement list: done, in progress, not started, by requirement number.
+
+## What the 40-question exam did that this method does not
+The method replaces the rebuild exam (claude-sync#224). Kept, in another form: coverage of every part the product ships (inventory kinds and fixed classes), a check per fact (requirement checks), a frozen commit. Dropped, each with its reason:
+- **A fresh reader answers questions from the canvas alone.** Dropped as the readiness gate: it sampled 40 facts and passed canvases that missed whole behaviours. Kept as a small check, not a gate: before the build, a helper with no code access answers five "how do I..." task questions from the canvas; a miss is fixed on the frame it belongs to.
+- **Sweep of closed sources (issues, PRs, CONTRIBUTING, NOTICE) into the canvas.** Dropped: the extractor reads the old system itself; a behaviour that lives only in an issue is not in the product.
+- **Appendix of literal values generated from the repo.** Dropped: each value is now a requirement with its own check.
+- **Scope contract and in/out-of-scope rulings per question.** Dropped: the inventory is the scope; what is left out is a named drop with its reason.
+- **Question classes for database cost at production size and for deploy and hosting.** Not fixed classes here. Cost belongs to `spend`, shipping to `release`; a query-cost or hosting fact with no line in the inventory is not checked by this method.
+- **Taker-miss rate (findability).** Dropped with the taker.
 
 ## Trace file
 
