@@ -1,0 +1,129 @@
+{
+  "spec": {
+    "commit": "0123abc"
+  },
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Ride requests"
+    },
+    {
+      "id": "S2",
+      "title": "Signing and store identity"
+    },
+    {
+      "id": "S3",
+      "title": "Security"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "class": "behaviour",
+      "given": "a signed-in rider",
+      "when": "the action runs",
+      "then": "a pending ride is stored once",
+      "frame": "v1-s1",
+      "step": "S1",
+      "check": "test/s1.test.js#R1",
+      "failsOnEmpty": true
+    },
+    {
+      "id": "R2",
+      "class": "behaviour",
+      "given": "a signed-in rider",
+      "when": "the action runs",
+      "then": "the rider sees the wait screen",
+      "frame": "v1-s1",
+      "step": "S1",
+      "check": "test/s1.test.js#R2",
+      "failsOnEmpty": true
+    },
+    {
+      "id": "R3",
+      "class": "signing",
+      "given": "a signed-in rider",
+      "when": "the action runs",
+      "then": "the release build is signed with the store key",
+      "frame": "v1-s2",
+      "step": "S2",
+      "check": "test/s2.test.js#R3",
+      "failsOnEmpty": true
+    },
+    {
+      "id": "R4",
+      "class": "security",
+      "given": "a signed-in rider",
+      "when": "the action runs",
+      "then": "a revoked sign-in is refused",
+      "frame": "v1-s3",
+      "step": "S3",
+      "check": "test/s3.test.js#R4",
+      "failsOnEmpty": true
+    }
+  ],
+  "inventory": [
+    {
+      "id": "I1",
+      "kind": "route",
+      "name": "POST /api/rides",
+      "requirements": [
+        "R1"
+      ]
+    },
+    {
+      "id": "I2",
+      "kind": "screen",
+      "name": "Wait screen",
+      "requirements": [
+        "R2"
+      ]
+    },
+    {
+      "id": "I3",
+      "kind": "signing",
+      "name": "release signing config",
+      "requirements": [
+        "R3"
+      ]
+    },
+    {
+      "id": "I4",
+      "kind": "script",
+      "name": "old-export.sh",
+      "drop": "nobody runs it: no caller, no doc"
+    }
+  ],
+  "classes": {
+    "signing": {
+      "step": "S2"
+    },
+    "permissions": {
+      "none": "fixture: not part of this sample"
+    },
+    "config": {
+      "none": "fixture: not part of this sample"
+    },
+    "security": {
+      "step": "S3"
+    },
+    "spend": {
+      "none": "fixture: not part of this sample"
+    },
+    "seeds": {
+      "none": "fixture: not part of this sample"
+    },
+    "scripts-ci": {
+      "none": "fixture: not part of this sample"
+    },
+    "release": {
+      "none": "fixture: not part of this sample"
+    },
+    "logging": {
+      "none": "fixture: not part of this sample"
+    },
+    "migration": {
+      "none": "fixture: not part of this sample"
+    }
+  }
+}
