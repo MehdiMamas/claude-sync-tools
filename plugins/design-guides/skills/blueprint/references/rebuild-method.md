@@ -2,6 +2,20 @@
 
 Runs only when the user asks for a rebuild ("rebuild this"). The goal: a new codebase that keeps every good thing the old one does, drops its faults, and is built by someone who has never seen the old code.
 
+## 0. Size decides the path (never ask which)
+
+- **Small**: all of these hold: the old system is one program or library with no screens, no server and no database or saved state of its own (reading and writing the files it is given is fine); its hand-written source is under 300 lines in total (tests, generated and vendored files not counted); and it can be run. Run the lean path below at once, without asking the user and without a canvas.
+- **Anything else, or any doubt**: the full method, sections 1 to 8. Those sections describe the full path only.
+
+Lean path, in order:
+1. Extractor (the session itself) writes the requirement list as `requirements.md`: every behaviour numbered (inputs, outputs, errors, exit codes, rounding, messages), each with a check. It describes behaviour in its own words: no lines of old code and no names that exist only inside the old code. Only a plain defect (a crash, a wrong result, bad input accepted in silence) goes on a "fix on purpose" list with the wanted behaviour, and when in doubt the old behaviour is kept. This list is closed before the builder starts: a difference found later is fixed in the new code, never added to it. Anything else the old system does that the new one will not is on a drop list, given in the final report (the user is told, not asked). A public name a caller must use (a command, a flag, an exported function) is behaviour and is written down.
+2. The checks are recorded from the old system used as a black box (same inputs, saved outputs). About 3 in 10 are held back and never shown to the builder.
+3. A new empty folder with its own `git init`, outside the old tree. The extractor commits `requirements.md` and the visible checks there, and runs them once on the empty repository: every check must fail. A builder helper works only there and gets only those files: never the old code, its tests or its path (none of the files it gets names that path), and it may not change the requirement list or the checks. The session has read the old code, so it never writes the new code itself: when no helper can be started, it stops and says so.
+4. Old and new are run on the same inputs, the held-back ones and further generated ones included; the report gives the number of inputs and the number of differences. Every difference is fixed by the builder, unless it is already on the fix on purpose list from step 1. What the builder is told about a difference is the input, the wanted output and the requirement number, nothing from the old code; a held-back check that fails may be shown this way.
+5. A fresh reviewer reads the new code and the diff result. With 0 unexplained differences the new code takes the old one's place: the new files, `requirements.md` and every check (the held-back ones too) are copied into the old project and committed there, so nothing is left only in a temporary folder. The old version stays in that project's git history; when the old project is not a git repository, the old files are first copied to a folder beside it and nothing is deleted. The report says where both versions are and lists every fix on purpose with the old and the new behaviour, so the user can ask for the old one back.
+
+Left out on purpose on the lean path: the canvas, the inventory and trace script, the separate test-writer and monitor roles, the scorecard and token budget.
+
 ## 1. Four roles and one wall
 
 | Role | Reads | Writes | Never |
