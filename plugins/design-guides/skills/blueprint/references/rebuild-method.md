@@ -5,7 +5,7 @@ Runs only when the user asks for a rebuild ("rebuild this"). The goal: a new cod
 ## 0. Size decides the path (never ask which)
 
 - **Small**: all of these hold: the old system is one program or library with no screens, no server and no database or saved state of its own (reading and writing the files it is given is fine); its hand-written source is under 300 lines in total (tests, generated and vendored files not counted); and it can be run. Run the lean path below at once, without asking the user and without a canvas.
-- **Anything else, or any doubt**: the full method, sections 1 to 8. Those sections describe the full path only.
+- **Anything else, or any doubt**: the full method, sections 1 to 9. Those sections describe the full path only.
 
 Lean path, in order:
 1. Extractor (the session itself) writes the requirement list as `requirements.md`: every behaviour numbered (inputs, outputs, errors, exit codes, rounding, messages), each with a check. It describes behaviour in its own words: no lines of old code and no names that exist only inside the old code. Only a plain defect (a crash, a wrong result, bad input accepted in silence) goes on a "fix on purpose" list with the wanted behaviour, and when in doubt the old behaviour is kept. This list is closed before the builder starts: a difference found later is fixed in the new code, never added to it. Anything else the old system does that the new one will not is on a drop list, given in the final report (the user is told, not asked). A public name a caller must use (a command, a flag, an exported function) is behaviour and is written down.
@@ -65,7 +65,7 @@ signing and store identity · permissions · runtime configuration · security (
 
 - Characterization checks are recorded from the old system as a black box (inputs in, outputs and writes out), with a fixed clock and fixed ids in the recording harness so two runs match.
 - They run after every build step. Parity rate = passed / total for the steps built so far; a step is done at 100 % of its own checks.
-- 3 in 10 checks per class are held back: picked by the main session, never shown to the builder, run only at step end and at the final score.
+- 3 in 10 checks per class are held back: picked by the main session, never shown to the builder, run only at step end and at the final score. With requirements from recordings (section 9), they are picked from recorded steps no visible requirement cites; when there are too few, the shortfall is written on the issue.
 - Known bugs of the old system go on a "fix on purpose" list with the wanted behaviour; their recorded checks are replaced, not copied.
 - Timed jobs are checked with a moved clock. Concurrency checks (two writers, retry after a lost reply, offline then online) are written on purpose; a recording will not contain them.
 - Screens are compared by pixels per step against the spec frames.
@@ -82,7 +82,7 @@ Each phase has a token budget written before it starts. A phase that passes it s
 
 ## 8. Done
 
-All of: trace script passes; parity 100 % including held-back checks (minus the fix-on-purpose list); scorecard targets met or each miss listed; and the real thing works:
+All of: trace script passes; parity 100 % on visible content (section 9, item 7) including held-back checks (minus the fix-on-purpose list); scorecard targets met or each miss listed; and the real thing works:
 
 - the release build is signed with the right identity, installs and starts with real options (no placeholders);
 - permission prompts appear and push arrives on a real device or emulator image;
@@ -92,6 +92,21 @@ All of: trace script passes; parity 100 % including held-back checks (minus the 
 The trace script covers sections 2 to 5 only. The second count, the held-back checks, the fix-on-purpose list, the frozen scorecard, the held-out feature and the token budgets are checked by the monitor and written on the issue.
 
 A rebuild that is stopped part-way is counted from the requirement list: done, in progress, not started, by requirement number.
+
+## 9. Requirements from recordings (pilot findings, 2026-12-06)
+
+Applies to the full path, `behaviour` class only; the fixed classes and the lean path are unchanged. Source: a method pilot on a small web app (MehdiMamas/namazon#2).
+
+Evidence: the first spec there was recorded with 100 % branch coverage, yet a fresh reviewer found 14 wrong and 14 missing rules. After rules 1 to 3 (and two review rounds, the costliest phase), a rebuild from the spec alone scored, on a fresh exam with no fix rounds, 100 % on status, redirects, writes and messages and 98 % with listed page data. Rules 4 to 8 come from that rebuild's misses and are not yet measured.
+
+1. **Branch coverage.** The test-writer records; the extractor, who reads the old code, aims the recordings at its branches and measures branch coverage of the code that handles inputs (requests, commands, events) with the language's standard tool. It reaches 100 % of reachable branches; each unreachable one is listed with its reason.
+2. **Value probes.** Branch coverage misses rules that live in the language or the database: number parsing, rounding, text limits, sort ties. Every input field is recorded with one fixed probe set: empty, spaces only, very long, unicode, leading zeros, signs, decimals, `1_000`, `1e3`, `Infinity` and `NaN`, non-Latin digits, the type's largest value and one beyond it. Every list is recorded with deliberate ties.
+3. **Requirements generated, not written as prose.** Each `behaviour` requirement is rendered from a structured record: the exact input (method, path and every field, or the command and its arguments), the state it depends on (rows that exist or not, their current values, who is signed in), the outcome (status, redirect, message, writes) and the recorded steps that show it. A boundary claim cites a step on each side; a requirement with one step states only that input. The generator fails when a cited step does not show the outcome, when two requirements have the same input and the same state but different outcomes, or when a recorded outcome has no requirement. In the pilot, prose requirements over-generalised (7 of 14 wrong rows).
+4. **List pages.** For every page or output that lists data, requirements state which rows appear (filters such as active only), their order and tie-break, the empty text, and singular and plural wording. All three logic misses of the pilot rebuild were here.
+5. **Page shell.** Spec frames cannot run scripts, so the spec holds one frame with each page's exact `<head>`, script tags and inline script text, shown as code.
+6. **Builder checks from the requirements.** Each visible requirement gets a check generated from the steps it cites, in its build step's pack, so a written rule the builder skips fails the build (the pilot builder skipped 2 of 428). Held-back checks (section 6) are drawn only from recorded steps that no visible requirement cites.
+7. **Three scores.** Parity is reported at three levels: behaviour (status, redirects, writes, messages), plus visible content, plus everything (markup, headers, cookie attributes). The done rule's 100 % (section 8) is on visible content; markup differences are listed, and each is fixed or named as a drop.
+8. **Copied weaknesses.** Exact parity copies the old system's security weaknesses (in the pilot: no CSRF protection with `SameSite=None` cookies, a development CDN, a missing owner check). The extractor lists them as fix-on-purpose candidates before the build, when that list closes.
 
 ## What the 40-question exam did that this method does not
 The method replaces the rebuild exam (claude-sync#224). Kept, in another form: coverage of every part the product ships (inventory kinds and fixed classes), a check per fact (requirement checks), a frozen commit. Dropped, each with its reason:
